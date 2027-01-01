@@ -1,0 +1,14 @@
+<project name="SmartBill" default="run" basedir=".">
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build/classes"/>
+    <target name="clean"><delete dir="build"/></target>
+    <target name="compile">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}" release="17" includeantruntime="false" encoding="UTF-8"/>
+    </target>
+    <target name="run" depends="compile"><java classname="smartbill.Main" fork="true" classpath="${build.dir}"/></target>
+    <target name="test" depends="compile">
+      <javac srcdir="test" destdir="${build.dir}" release="17" includeantruntime="false" encoding="UTF-8" classpath="${build.dir}"/>
+      <java classname="smartbill.SmartBillTest" fork="true" classpath="${build.dir}" failonerror="true"/>
+    </target>
+</project>
